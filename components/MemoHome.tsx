@@ -134,9 +134,10 @@ export function MemoHome() {
       <footer className="sticky bottom-0 bg-surface-page pb-space-34 pt-space-24">
         <Link
           href="/write"
-          className="flex h-14 w-full items-center justify-center gap-space-8 rounded-md bg-primary px-space-24 text-button-md text-text-on-primary"
+          aria-label="새 메모 쓰기"
+          className="flex h-14 w-full items-center justify-center rounded-md bg-primary px-space-24 text-text-on-primary"
         >
-          <Icon name="plus" className="size-5" />새 메모 쓰기
+          <Icon name="plus" className="size-5" />
         </Link>
       </footer>
     </div>
