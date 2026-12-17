@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>홈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#3182f6;
+  --text-primary:#191f28;
+  --text-secondary:#4e5968;
+  --text-muted:#8b95a1;
+  --text-on-primary:#fff;
+  --surface-page:#f2f4f6;
+  --surface-card:#fff;
+  --blue-soft:#e8f3ff;--green-soft:#e3f8ec;--orange-soft:#fff1e5;--pink-soft:#ffeaf1;
+  --blue:#3182f6;--green:#12a150;--orange:#f76808;--pink:#e5397a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9ecef;font-family:'Noto Sans KR',sans-serif}
+.screen{
+  width:100%;max-width:390px;min-height:100vh;min-height:100dvh;margin:0 auto;
+  background:var(--surface-page);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:64px 16px 34px;
+}
+@media (min-width:391px){.screen{min-height:844px}}
+.content{display:flex;flex-direction:column;gap:16px;width:100%}
+.header{display:flex;flex-direction:column;gap:8px}
+.label{padding:0 8px;height:22px;font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.2px;color:var(--text-muted)}
+.title{padding:0 8px;font-size:28px;line-height:38px;font-weight:700;letter-spacing:-.8px;color:var(--text-primary)}
+.title em{font-style:normal;color:var(--color-primary)}
+.chips{display:flex;gap:8px;padding:0 4px}
+.chip{height:36px;padding:0 16px;border:0;border-radius:999px;background:var(--surface-card);
+  font:700 15px/22px 'Noto Sans KR',sans-serif;letter-spacing:-.2px;color:var(--text-secondary);cursor:pointer;white-space:nowrap}
+.chip.sel{background:var(--color-primary);color:var(--text-on-primary)}
+.card{background:var(--surface-card);border-radius:20px;padding:8px 0;display:flex;flex-direction:column;overflow:hidden}
+.card-h{height:40px;display:flex;align-items:center;gap:4px;padding:12px 16px 4px 20px}
+.card-h h2{flex:1;font-size:15px;line-height:22px;font-weight:700;letter-spacing:-.2px;color:var(--text-primary)}
+.card-h svg{width:16px;height:16px;flex:none}
+.pin{color:var(--blue)}
+.more{display:flex;align-items:center;gap:4px;border:0;background:none;cursor:pointer;
+  font:500 15px/22px 'Noto Sans KR',sans-serif;letter-spacing:-.2px;color:var(--text-muted)}
+.more svg{color:var(--text-muted)}
+.item{min-height:72px;display:flex;align-items:center;gap:16px;padding:12px 20px;cursor:pointer;text-decoration:none}
+.tile{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.tile svg{width:22px;height:22px}
+.blue{background:var(--blue-soft);color:var(--blue)}
+.green{background:var(--green-soft);color:var(--green)}
+.orange{background:var(--orange-soft);color:var(--orange)}
+.pink{background:var(--pink-soft);color:var(--pink)}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.txt b{font-size:17px;line-height:24px;font-weight:700;letter-spacing:-.3px;color:var(--text-primary)}
+.txt span{font-size:14px;line-height:20px;font-weight:400;letter-spacing:-.1px;color:var(--text-secondary);word-break:keep-all}
+.date{flex:none;font-size:13px;line-height:18px;font-weight:500;color:var(--text-muted);white-space:nowrap}
+.btn{width:100%;height:56px;border:0;border-radius:16px;background:var(--color-primary);color:var(--text-on-primary);
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:0 24px;cursor:pointer;
+  font:700 17px/24px 'Noto Sans KR',sans-serif;letter-spacing:-.2px}
+.btn svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-note" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.41667 3.66667H12.8333L16.5 7.33333V18.3333H6.41667V3.66667Z"/>
+    <path d="M12.8333 3.66667V7.33333H16.5M9.16667 11H13.75M9.16667 14.6667H13.75"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 2.33333H10L9.4 5.8L11.3333 8H4.66667L6.6 5.8L6 2.33333Z"/><path d="M8 8V13.3333"/>
+  </symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 4L10 8L6 12"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 4.16667V15.8333M4.16667 10H15.8333"/>
+  </symbol>
+</svg>
+
+<main class="screen">
+  <div class="content">
+    <div class="header">
+      <div class="label">10월 30일 금요일</div>
+      <h1 class="title">오늘까지 메모를<br><em>128개</em> 남겼어요</h1>
+    </div>
+
+    <div class="chips">
+      <button class="chip sel">전체</button>
+      <button class="chip">업무</button>
+      <button class="chip">개인</button>
+      <button class="chip">아이디어</button>
+    </div>
+
+    <section class="card">
+      <div class="card-h">
+        <svg class="pin"><use href="#i-pin"/></svg>
+        <h2>고정한 메모</h2>
+      </div>
+      <a class="item">
+        <div class="tile blue"><svg><use href="#i-note"/></svg></div>
+        <div class="txt"><b>디자인 리뷰 회의록</b><span>검수 기준과 다음 할 일을 정리했어요. 담당자별 일정은 금요일까지 공유하고, 수정 요청은 댓글로 남기기</span></div>
+        <div class="date">오늘</div>
+      </a>
+      <a class="item">
+        <div class="tile green"><svg><use href="#i-note"/></svg></div>
+        <div class="txt"><b>주말 등산 준비</b><span>물 두 병, 간식, 바람막이 챙기기. 토요일 아침 7시에 모여서 같이 출발하고, 정상에서 점심 먹기</span></div>
+        <div class="date">어제</div>
+      </a>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>최근 메모</h2>
+        <button class="more">전체 보기<svg><use href="#i-chev"/></svg></button>
+      </div>
+      <a class="item">
+        <div class="tile pink"><svg><use href="#i-note"/></svg></div>
+        <div class="txt"><b>장보기 목록</b><span>우유, 계란, 사과, 커피 원두. 퇴근길에 마트에 들러서 장을 보고, 세제도 떨어졌는지 확인하기</span></div>
+        <div class="date">오늘</div>
+      </a>
+      <a class="item">
+        <div class="tile orange"><svg><use href="#i-note"/></svg></div>
+        <div class="txt"><b>앱 아이콘 아이디어</b><span>메모지 모서리가 접힌 모양을 기본으로 하고, 파란색 배경에 흰색 선으로 단순하게 그려 보기</span></div>
+        <div class="date">오늘</div>
+      </a>
+      <a class="item">
+        <div class="tile green"><svg><use href="#i-note"/></svg></div>
+        <div class="txt"><b>읽을 책</b><span>디자인 시스템 책 두 권과 타이포그래피 입문서 한 권. 주말에 도서관에서 빌려서 먼저 훑어보기</span></div>
+        <div class="date">어제</div>
+      </a>
+    </section>
+  </div>
+
+  <button class="btn"><svg><use href="#i-plus"/></svg>새 메모 쓰기</button>
+</main>
+</body>
+</html>
